@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Vérificateur de Rotation de Vols Air Tahiti</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 20px; background-color: #e9ecef; color: #343a40; }
+        .container { max-width: 600px; margin: auto; background: white; padding: 35px; border-radius: 12px; box-shadow: 0 6px 15px rgba(0,0,0,0.15); }
+        h2 { color: #0056b3; text-align: center; margin-bottom: 30px; border-bottom: 2px solid #0056b3; padding-bottom: 10px; }
+        .select-group { margin-bottom: 25px; }
+        label { display: block; margin-bottom: 8px; font-weight: 600; color: #495057; font-size: 1.1em; }
+        select { width: 100%; padding: 12px; border: 1px solid #ced4da; border-radius: 8px; box-sizing: border-box; font-size: 16px; background-color: #f8f9fa; transition: border-color 0.3s; }
+        select:focus { border-color: #0056b3; outline: none; box-shadow: 0 0 0 3px rgba(0, 86, 179, 0.25); }
+        #result { margin-top: 35px; padding: 20px; border-radius: 8px; font-size: 1.2em; font-weight: bold; text-align: center; transition: all 0.5s ease; }
+        .available { background-color: #d4edda; color: #155724; border: 2px solid #155724; }
+        .unavailable { background-color: #f8d7da; color: #721c24; border: 2px solid #721c24; }
+        .info { background-color: #cce5ff; color: #004085; border: 2px solid #004085; }
+        .days-list { display: block; font-size: 0.9em; font-weight: normal; margin-top: 5px; color: #343a40; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Vérificateur de Rotation de Vols Directs ✈️</h2>
+    <p style="text-align: center; color: #6c757d; margin-bottom: 30px;">
+        Sélectionnez une île de départ et d'arrivée pour vérifier instantanément l'existence d'une rotation directe selon le programme de vol.
+    </p>
+
+    <div class="select-group">
+        <label for="departure_island">1. Île de Départ :</label>
+        <select id="departure_island" onchange="checkRotation()">
+            <option value="">-- Sélectionnez l'île de départ --</option>
+            <option value="AHE">AHE (AHE)</option><option value="AAA">ANAA (AAA)</option><option value="APK">APATAKI (APK)</option><option value="RKA">ARATIKA (RKA)</option><option value="AXR">ARUTUA (AXR)</option><option value="BOB">BORA BORA (BOB)</option><option value="FAC">FAAITE (FAC)</option><option value="FHZ">FAKAHINA (FHZ)</option><option value="FAV">FAKARAVA (FAV)</option><option value="FGU">FANGATAU (FGU)</option><option value="GMR">GAMBIER (GMR)</option><option value="HOI">HAO (HOI)</option><option value="HHZ">HIKUERU (HHZ)</option><option value="AUQ">HIVA OA (ATUONA) (AUQ)</option><option value="HUH">HUAHINE (HUH)</option><option value="KXU">KATIU (KXU)</option><option value="KHZ">KAUEHI (KHZ)</option><option value="KKR">KAUKURA (KKR)</option><option value="MKP">MAKEMO (MKP)</option><option value="XMH">MANIHI (XMH)</option><option value="MVT">MATAIVA (MVT)</option><option value="MAU">MAUPITI (MAU)</option><option value="MOZ">MOOREA (MOZ)</option><option value="UOA">MORUROA (UOA)</option><option value="NAU">NAPUKA (NAU)</option><option value="NIU">NIAU (NIU)</option><option value="NHV">NUKU HIVA (NHV)</option><option value="NUK">NUKUTAVAKE (NUK)</option><option value="PKP">PUKAPUKA (PKP)</option><option value="PUK">PUKARUA (PUK)</option><option value="RFP">RAIATEA (RFP)</option><option value="RVV">RAIVAVAE (RVV)</option><option value="RGI">RANGIROA (RGI)</option><option value="RRR">RAROIA (RRR)</option><option value="RAR">RAROTONGA (RAR)</option><option value="REA">REAO (REA)</option><option value="RMT">RIMATARA (RMT)</option><option value="RUR">RURUTU (RUR)</option><option value="PPT">TAHITI (PPT)</option><option value="TKP">TAKAPOTO (TKP)</option><option value="TKX">TAKAROA (TKX)</option><option value="TJN">TAKUME (TJN)</option><option value="TKV">TATAKOTO (TKV)</option><option value="TIH">TIKEHAU (TIH)</option><option value="TUB">TUBUAI (TUB)</option><option value="TPX">TUPAI (TPX)</option><option value="ZTA">TUREIA (ZTA)</option><option value="UAH">UA HUKA (UAH)</option><option value="UAP">UA POU (UAP)</option><option value="VHZ">VAHITAHI (VHZ)</option>
+        </select>
+    </div>
+
+    <div class="select-group">
+        <label for="arrival_island">2. Île d'Arrivée :</label>
+        <select id="arrival_island" onchange="checkRotation()">
+            <option value="">-- Sélectionnez l'île d'arrivée --</option>
+            <option value="AHE">AHE (AHE)</option><option value="AAA">ANAA (AAA)</option><option value="APK">APATAKI (APK)</option><option value="RKA">ARATIKA (RKA)</option><option value="AXR">ARUTUA (AXR)</option><option value="BOB">BORA BORA (BOB)</option><option value="FAC">FAAITE (FAC)</option><option value="FHZ">FAKAHINA (FHZ)</option><option value="FAV">FAKARAVA (FAV)</option><option value="FGU">FANGATAU (FGU)</option><option value="GMR">GAMBIER (GMR)</option><option value="HOI">HAO (HOI)</option><option value="HHZ">HIKUERU (HHZ)</option><option value="AUQ">HIVA OA (ATUONA) (AUQ)</option><option value="HUH">HUAHINE (HUH)</option><option value="KXU">KATIU (KXU)</option><option value="KHZ">KAUEHI (KHZ)</option><option value="KKR">KAUKURA (KKR)</option><option value="MKP">MAKEMO (MKP)</option><option value="XMH">MANIHI (XMH)</option><option value="MVT">MATAIVA (MVT)</option><option value="MAU">MAUPITI (MAU)</option><option value="MOZ">MOOREA (MOZ)</option><option value="UOA">MORUROA (UOA)</option><option value="NAU">NAPUKA (NAU)</option><option value="NIU">NIAU (NIU)</option><option value="NHV">NUKU HIVA (NHV)</option><option value="NUK">NUKUTAVAKE (NUK)</option><option value="PKP">PUKAPUKA (PKP)</option><option value="PUK">PUKARUA (PUK)</option><option value="RFP">RAIATEA (RFP)</option><option value="RVV">RAIVAVAE (RVV)</option><option value="RGI">RANGIROA (RGI)</option><option value="RRR">RAROIA (RRR)</option><option value="RAR">RAROTONGA (RAR)</option><option value="REA">REAO (REA)</option><option value="RMT">RIMATARA (RMT)</option><option value="RUR">RURUTU (RUR)</option><option value="PPT">TAHITI (PPT)</option><option value="TKP">TAKAPOTO (TKP)</option><option value="TKX">TAKAROA (TKX)</option><option value="TJN">TAKUME (TJN)</option><option value="TKV">TATAKOTO (TKV)</option><option value="TIH">TIKEHAU (TIH)</option><option value="TUB">TUBUAI (TUB)</option><option value="TPX">TUPAI (TPX)</option><option value="ZTA">TUREIA (ZTA)</option><option value="UAH">UA HUKA (UAH)</option><option value="UAP">UA POU (UAP)</option><option value="VHZ">VAHITAHI (VHZ)</option>
+        </select>
+    </div>
+
+    <div id="result" class="info">
+        Veuillez choisir les deux îles pour commencer.
+    </div>
+</div>
+
+<script>
+    // --- Données du programme de vol Air Tahiti intégrées (optimisées) ---
+    const iataToName = {"AAA": "ANAA", "AHE": "AHE", "APK": "APATAKI", "AUQ": "HIVA OA (ATUONA)", "AXR": "ARUTUA", "BOB": "BORA BORA", "FAC": "FAAITE", "FAV": "FAKARAVA", "FGU": "FANGATAU", "FHZ": "FAKAHINA", "GMR": "GAMBIER", "HHZ": "HIKUERU", "HOI": "HAO", "HUH": "HUAHINE", "KHZ": "KAUEHI", "KKR": "KAUKURA", "KXU": "KATIU", "MAU": "MAUPITI", "MKP": "MAKEMO", "MOZ": "MOOREA", "MVT": "MATAIVA", "NAU": "NAPUKA", "NHV": "NUKU HIVA", "NIU": "NIAU", "NUK": "NUKUTAVAKE", "PKP": "PUKAPUKA", "PPT": "TAHITI", "PUK": "PUKARUA", "RAR": "RAROTONGA", "REA": "REAO", "RFP": "RAIATEA", "RGI": "RANGIROA", "RKA": "ARATIKA", "RMT": "RIMATARA", "RRR": "RAROIA", "RUR": "RURUTU", "RVV": "RAIVAVAE", "TIH": "TIKEHAU", "TJN": "TAKUME", "TKP": "TAKAPOTO", "TKV": "TATAKOTO", "TKX": "TAKAROA", "TPX": "TUPAI", "TUB": "TUBUAI", "UAH": "UA HUKA", "UAP": "UA POU", "UOA": "MORUROA", "VHZ": "VAHITAHI", "XMH": "MANIHI", "ZTA": "TUREIA"};
+    const routeToDays = {"AAA -> PPT": ["Mercredi", "Dimanche"], "AHE -> PPT": ["Mardi", "Vendredi", "Dimanche"], "APK -> PPT": ["Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"], "APK -> RGI": ["Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"], "AUQ -> NHV": ["Mercredi", "Jeudi", "Vendredi", "Dimanche"], "AUQ -> PPT": ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"], "AXR -> PPT": ["Mardi", "Vendredi", "Dimanche"], "BOB -> FAV": ["Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"], "BOB -> HUH": ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Dimanche"], "BOB -> MAU": ["Lundi", "Dimanche"], "BOB -> MOZ": ["Mardi", "Vendredi"], "BOB -> PPT": ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"], "BOB -> RFP": ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"], "BOB -> RGI": ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"], "BOB -> TIH": ["Lundi", "Mardi", "Mercredi", "Vendredi", "Samedi", "Dimanche"], "FAC -> PPT": ["Mercredi"], "FAV -> PPT": ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"], "FAV -> RGI": ["Lundi"], "FGU -> PPT": ["Mardi", "Samedi"], "FHZ -> PPT": ["Mardi", "Samedi"], "GMR -> PPT": ["Mardi", "Samedi"], "HHZ -> PPT": ["Mercredi"], "HOI -> PPT": ["Lundi", "Mardi", "Mercredi", "Jeudi", "Dimanche"], "HUH -> BOB": ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"], "HUH -> MOZ": ["Mardi"], "HUH -> PPT": ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"], "HUH -> RFP": ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"], "KHZ -> PPT": ["Jeudi", "Samedi", "Dimanche"], "KKR -> PPT": ["Lundi", "Samedi"], "KXU -> PPT": ["Jeudi", "Samedi", "Dimanche"], "MAU -> BOB": ["Lundi", "Dimanche"], "MAU -> PPT": ["Lundi", "Mardi", "Mercredi", "Vendredi", "Samedi", "Dimanche"], "MAU -> RFP": ["Lundi", "Mardi", "Mercredi", "Vendredi", "Samedi"], "MKP -> PPT": ["Mercredi", "Dimanche"], "MOZ -> BOB": ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"], "MOZ -> HUH": ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"], "MOZ -> PPT": ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"], "MOZ -> RFP": ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"], "MVT -> PPT": ["Mardi", "Jeudi", "Dimanche"], "NAU -> PPT": ["Mardi", "Samedi"], "NHV -> AUQ": ["Lundi", "Jeudi", "Vendredi", "Samedi", "Dimanche"], "NHV -> PPT": ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"], "NHV -> UAH": ["Mardi", "Mercredi", "Vendredi", "Dimanche"], "NHV -> UAP": ["Lundi", "Mardi", "Mercredi", "Vendredi", "Samedi", "Dimanche"], "NIU -> PPT": ["Lundi", "Samedi"], "NUK -> PPT": ["Lundi", "Mardi", "Mercredi", "Jeudi", "Dimanche"], "PKP -> PPT": ["Mardi", "Samedi"], "PPT -> AAA": ["Mercredi", "Dimanche"], "PPT -> AHE": ["Mardi", "Vendredi", "Dimanche"], "PPT -> APK": ["Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"], "PPT -> AUQ": ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"], "PPT -> AXR": ["Mardi", "Vendredi", "Dimanche"], "PPT -> BOB": ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"], "PPT -> FAC": ["Mercredi"], "PPT -> FAV": ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"], "PPT -> FGU": ["Mardi", "Samedi"], "PPT -> FHZ": ["Mardi", "Samedi"], "PPT -> GMR": ["Mardi", "Samedi"], "PPT -> HHZ": ["Mercredi"], "PPT -> HOI": ["Lundi", "Mardi", "Mercredi", "Jeudi", "Dimanche"], "PPT -> HUH": ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"], "PPT -> KHZ": ["Jeudi", "Samedi", "Dimanche"], "PPT -> KKR": ["Lundi", "Samedi"], "PPT -> KXU": ["Jeudi", "Samedi", "Dimanche"], "PPT -> MAU": ["Lundi", "Mardi", "Mercredi", "Vendredi", "Samedi", "Dimanche"], "PPT -> MKP": ["Mercredi", "Dimanche"], "PPT -> MOZ": ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"], "PPT -> MVT": ["Mardi", "Jeudi", "Dimanche"], "PPT -> NAU": ["Mardi", "Samedi"], "PPT -> NHV": ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"], "PPT -> NIU": ["Lundi", "Samedi"], "PPT -> NUK": ["Lundi", "Mardi", "Mercredi", "Jeudi", "Dimanche"], "PPT -> PKP": ["Mardi", "Samedi"], "PPT -> PUK": ["Jeudi"], "PPT -> RAR": ["Mercredi", "Jeudi", "Samedi", "Dimanche"], "PPT -> REA": ["Jeudi"], "PPT -> RFP": ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"], "PPT -> RGI": ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"], "PPT -> RKA": ["Jeudi", "Samedi", "Dimanche"], "PPT -> RMT": ["Lundi", "Mercredi", "Vendredi", "Dimanche"], "PPT -> RRR": ["Mercredi"], "PPT -> RUR": ["Lundi", "Mercredi", "Vendredi", "Dimanche"], "PPT -> RVV": ["Lundi", "Mercredi", "Vendredi"], "PPT -> TIH": ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"], "PPT -> TJN": ["Mercredi"], "PPT -> TKP": ["Lundi", "Mardi", "Mercredi", "Jeudi", "Dimanche"], "PPT -> TKV": ["Jeudi"], "PPT -> TKX": ["Lundi", "Mardi", "Mercredi", "Jeudi", "Dimanche"], "PPT -> TUB": ["Lundi", "Mercredi", "Vendredi", "Samedi", "Dimanche"], "PPT -> UAH": ["Mardi", "Mercredi", "Vendredi", "Dimanche"], "PPT -> UAP": ["Lundi", "Mardi", "Mercredi", "Vendredi", "Samedi", "Dimanche"], "PPT -> VHZ": ["Lundi", "Mardi", "Mercredi", "Jeudi", "Dimanche"], "PPT -> XMH": ["Mardi", "Vendredi", "Dimanche"], "PPT -> ZTA": ["Lundi", "Mardi", "Mercredi", "Jeudi", "Dimanche"], "PUK -> PPT": ["Jeudi"], "RAR -> PPT": ["Mardi", "Jeudi", "Samedi", "Dimanche"], "REA -> PPT": ["Jeudi"], "RFP -> BOB": ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"], "RFP -> HUH": ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"], "RFP -> MAU": ["Lundi", "Mardi", "Mercredi", "Vendredi", "Samedi"], "RFP -> PPT": ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"], "RGI -> APK": ["Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"], "RGI -> FAV": ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"], "RGI -> PPT": ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"], "RGI -> TIH": ["Lundi", "Mardi", "Mercredi", "Vendredi", "Samedi", "Dimanche"], "RKA -> PPT": ["Jeudi", "Samedi", "Dimanche"], "RMT -> PPT": ["Lundi", "Mercredi", "Vendredi", "Dimanche"], "RMT -> RUR": ["Vendredi", "Dimanche"], "RMT -> TUB": ["Dimanche"], "RRR -> PPT": ["Mercredi"], "RUR -> PPT": ["Lundi", "Mercredi", "Vendredi", "Dimanche"], "RUR -> RMT": ["Lundi", "Mercredi", "Dimanche"], "RUR -> TUB": ["Vendredi"], "RVV -> PPT": ["Lundi", "Mercredi", "Vendredi"], "RVV -> TUB": ["Vendredi"], "TIH -> FAV": ["Mercredi"], "TIH -> PPT": ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"], "TIH -> RGI": ["Mardi", "Mercredi", "Jeudi", "Samedi", "Dimanche"], "TJN -> PPT": ["Mercredi"], "TKP -> PPT": ["Lundi", "Mardi", "Mercredi", "Jeudi", "Dimanche"], "TKV -> PPT": ["Jeudi"], "TKX -> PPT": ["Lundi", "Mardi", "Mercredi", "Jeudi", "Dimanche"], "TUB -> PPT": ["Lundi", "Mercredi", "Vendredi", "Samedi", "Dimanche"], "TUB -> RMT": ["Dimanche"], "TUB -> RUR": ["Lundi", "Mercredi", "Vendredi"], "TUB -> RVV": ["Lundi", "Mercredi"], "UAH -> NHV": ["Mardi", "Mercredi", "Vendredi", "Dimanche"], "UAH -> PPT": ["Mardi", "Mercredi", "Vendredi", "Dimanche"], "UAH -> UAP": ["Mardi", "Mercredi", "Vendredi", "Dimanche"], "UAP -> AUQ": ["Lundi"], "UAP -> NHV": ["Lundi", "Mardi", "Mercredi", "Vendredi", "Samedi", "Dimanche"], "UAP -> PPT": ["Lundi", "Mardi", "Mercredi", "Vendredi", "Samedi", "Dimanche"], "UAP -> UAH": ["Mardi", "Mercredi", "Vendredi", "Dimanche"], "VHZ -> PPT": ["Lundi", "Mardi", "Mercredi", "Jeudi", "Dimanche"], "XMH -> PPT": ["Mardi", "Vendredi", "Dimanche"], "ZTA -> PPT": ["Lundi", "Mardi", "Mercredi", "Jeudi", "Dimanche"]};
+    // --- End of Data embedding ---
+
+    function checkRotation() {
+        const departure = document.getElementById('departure_island').value;
+        const arrival = document.getElementById('arrival_island').value;
+        const resultDiv = document.getElementById('result');
+
+        resultDiv.className = 'info'; // Reset class
+        resultDiv.innerHTML = 'Veuillez choisir les deux îles.';
+
+        if (!departure || !arrival) {
+            return;
+        }
+
+        const departureName = iataToName[departure] ? iataToName[departure] : departure;
+        const arrivalName = iataToName[arrival] ? iataToName[arrival] : arrival;
+        const departureFullName = `${departureName} (${departure})`;
+        const arrivalFullName = `${arrivalName} (${arrival})`;
+
+        if (departure === arrival) {
+            resultDiv.className = 'unavailable';
+            resultDiv.innerHTML = `❌ **ROTATION IMPOSSIBLE**<br>
+                                 Le départ et l'arrivée sont la même île : ${departureFullName}`;
+            return;
+        }
+
+        const routeKey = `${departure} -> ${arrival}`;
+        // The core data lookup is now instantaneous using the optimized map
+        const days = routeToDays[routeKey];
+
+        if (days) {
+            const daysList = days.length > 0 ? days.join(', ') : 'Jour(s) non spécifié(s)';
+
+            resultDiv.className = 'available';
+            resultDiv.innerHTML = `
+                ✅ **ROTATION DIRECTE DISPONIBLE !**
+                <br>${departureFullName} ➡️ ${arrivalFullName}
+                <span class="days-list">Jours de vol : **${daysList}**</span>
+            `;
+        } else {
+            resultDiv.className = 'unavailable';
+            resultDiv.innerHTML = `
+                ❌ **PAS DE ROTATION DIRECTE**
+                <br>${departureFullName} ➡️ ${arrivalFullName}
+                <span class="days-list">Aucun vol direct n'est programmé. Vous devrez chercher un vol avec escale.</span>
+            `;
+        }
+    }
+</script>
+</body>
+</html>
